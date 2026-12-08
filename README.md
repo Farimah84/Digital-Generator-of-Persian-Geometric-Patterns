@@ -1,6 +1,3 @@
-در ادامه، یک فایل `README.md` کامل و استاندارد به زبان انگلیسی برای این پروژه (مبتنی بر کدهای `main.vhd` و `starshape_TB.vhd` و ساختار ماژولار نسخه ۲) آماده شده است:
-
-```markdown
 # Digital Generator of Persian Geometric Patterns (12-Pointed Star in VHDL)
 
 A structural VHDL design and simulation testbench that generates a 12-pointed Persian geometric star pattern by evaluating pixel coordinates in polar space and outputting a 12-bit RGB color value alongside a grayscale PGM image (`star12.pgm`)[cite: 1, 7, 8].

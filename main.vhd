@@ -1,19 +1,9 @@
 -- ============================================================
 -- workSpace name: twelve_pointed_star
 -- design/entity name: starShape
--- architecture name: structural
--- testbench name: starShape_TB
+-- architecture name: Structural
 -- ============================================================
 
--- ============================================================
--- Design code
--- ============================================================
--- Project: twelve_pointed_star (version 2, structural)
--- ============================================================
-
--- ------------------------------------------------------------
--- Block 1: star_geometry
--- ------------------------------------------------------------
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.MATH_REAL.ALL;
@@ -22,20 +12,19 @@ use IEEE.MATH_REAL.ALL;
 -- Entity: star_geometry
 -- ------------------------------------------------------------
 entity star_geometry is
-port (
-    pixel_x     : in  integer range 0 to 1023;
-    pixel_y     : in  integer range 0 to 1023;
-    center_x    : in  integer range 0 to 1023;
-    center_y    : in  integer range 0 to 1023;
-    inside_star : out std_logic
-);
+    port (
+        pixel_x     : in  integer range 0 to 1023;
+        pixel_y     : in  integer range 0 to 1023;
+        center_x    : in  integer range 0 to 1023;
+        center_y    : in  integer range 0 to 1023;
+        inside_star : out std_logic
+    );
 end star_geometry;
 
--- ------------------------------------------------------------
--- Architecture: Behavioral
--- ------------------------------------------------------------
 architecture Behavioral of star_geometry is
     constant PI           : real := 3.14159265358979323846;
+    constant TWO_PI       : real := 2.0 * PI;
+    constant SECTOR_ANGLE : real := PI / 6.0; -- 12 points => 30 degrees per sector
     constant OUTER_RADIUS : real := 100.0;
     constant INNER_RADIUS : real := 55.0;
 begin
@@ -43,8 +32,8 @@ begin
         variable dx, dy, radius, angle     : real;
         variable position, boundary_radius : real;
     begin
-        dx := real(pixel_x - center_x);
-        dy := real(center_y - pixel_y);
+        dx     := real(pixel_x - center_x);
+        dy     := real(center_y - pixel_y);
         radius := sqrt(dx * dx + dy * dy);
 
         if (dx = 0.0) and (dy = 0.0) then
@@ -54,11 +43,11 @@ begin
         end if;
 
         if angle < 0.0 then
-            angle := angle + 2.0 * PI;
+            angle := angle + TWO_PI;
         end if;
 
         -- position inside the 30-degree sector (0 = tip, 0.5 = valley)
-        position := angle / (PI / 6.0);
+        position := angle / SECTOR_ANGLE;
         position := position - floor(position);
         if position > 0.5 then
             position := 1.0 - position;
@@ -76,28 +65,22 @@ begin
 end Behavioral;
 
 -- ------------------------------------------------------------
--- Block 2: star_color
+-- Entity: star_color
 -- ------------------------------------------------------------
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 
--- ------------------------------------------------------------
--- Entity: star_color
--- ------------------------------------------------------------
 entity star_color is
-port (
-    clk         : in  std_logic;
-    reset       : in  std_logic;
-    enable      : in  std_logic;
-    inside_star : in  std_logic;
-    pattern_on  : out std_logic;
-    rgb_out     : out std_logic_vector(11 downto 0)
-);
+    port (
+        clk         : in  std_logic;
+        reset       : in  std_logic;
+        enable      : in  std_logic;
+        inside_star : in  std_logic;
+        pattern_on  : out std_logic;
+        rgb_out     : out std_logic_vector(11 downto 0)
+    );
 end star_color;
 
--- ------------------------------------------------------------
--- Architecture: Behavioral
--- ------------------------------------------------------------
 architecture Behavioral of star_color is
     constant GOLDEN_COLOR     : std_logic_vector(11 downto 0) := "111110100000";
     constant BACKGROUND_COLOR : std_logic_vector(11 downto 0) := "000100010011";
@@ -120,75 +103,65 @@ begin
 end Behavioral;
 
 -- ------------------------------------------------------------
--- Top level: starShape (port map)
+-- Top Level: starShape
 -- ------------------------------------------------------------
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 
--- ------------------------------------------------------------
--- Entity: starShape
--- ------------------------------------------------------------
 entity starShape is
-port (
-    clk        : in  std_logic;
-    reset      : in  std_logic;
-    enable     : in  std_logic;
-    pixel_x    : in  integer range 0 to 1023;
-    pixel_y    : in  integer range 0 to 1023;
-    center_x   : in  integer range 0 to 1023;
-    center_y   : in  integer range 0 to 1023;
-    pattern_on : out std_logic;
-    rgb_out    : out std_logic_vector(11 downto 0)
-);
+    port (
+        clk        : in  std_logic;
+        reset      : in  std_logic;
+        enable     : in  std_logic;
+        pixel_x    : in  integer range 0 to 1023;
+        pixel_y    : in  integer range 0 to 1023;
+        center_x   : in  integer range 0 to 1023;
+        center_y   : in  integer range 0 to 1023;
+        pattern_on : out std_logic;
+        rgb_out    : out std_logic_vector(11 downto 0)
+    );
 end starShape;
 
--- ------------------------------------------------------------
--- Architecture: Structural
--- ------------------------------------------------------------
 architecture Structural of starShape is
-
     component star_geometry
-    port (
-        pixel_x     : in  integer range 0 to 1023;
-        pixel_y     : in  integer range 0 to 1023;
-        center_x    : in  integer range 0 to 1023;
-        center_y    : in  integer range 0 to 1023;
-        inside_star : out std_logic
-    );
+        port (
+            pixel_x     : in  integer range 0 to 1023;
+            pixel_y     : in  integer range 0 to 1023;
+            center_x    : in  integer range 0 to 1023;
+            center_y    : in  integer range 0 to 1023;
+            inside_star : out std_logic
+        );
     end component;
 
     component star_color
-    port (
-        clk         : in  std_logic;
-        reset       : in  std_logic;
-        enable      : in  std_logic;
-        inside_star : in  std_logic;
-        pattern_on  : out std_logic;
-        rgb_out     : out std_logic_vector(11 downto 0)
-    );
+        port (
+            clk         : in  std_logic;
+            reset       : in  std_logic;
+            enable      : in  std_logic;
+            inside_star : in  std_logic;
+            pattern_on  : out std_logic;
+            rgb_out     : out std_logic_vector(11 downto 0)
+        );
     end component;
 
-    signal inside_star : std_logic;
-
+    signal inside_star_s : std_logic;
 begin
-
     u_geometry : star_geometry
-    port map (
-        pixel_x     => pixel_x,
-        pixel_y     => pixel_y,
-        center_x    => center_x,
-        center_y    => center_y,
-        inside_star => inside_star
-    );
+        port map (
+            pixel_x     => pixel_x,
+            pixel_y     => pixel_y,
+            center_x    => center_x,
+            center_y    => center_y,
+            inside_star => inside_star_s
+        );
 
     u_color : star_color
-    port map (
-        clk         => clk,
-        reset       => reset,
-        enable      => enable,
-        inside_star => inside_star,
-        pattern_on  => pattern_on,
-        rgb_out     => rgb_out
-    );
-
+        port map (
+            clk         => clk,
+            reset       => reset,
+            enable      => enable,
+            inside_star => inside_star_s,
+            pattern_on  => pattern_on,
+            rgb_out     => rgb_out
+        );
 end Structural;

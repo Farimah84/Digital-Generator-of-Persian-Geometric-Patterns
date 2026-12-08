@@ -2,8 +2,6 @@
 
 A structural VHDL design and simulation testbench that generates a 12-pointed Persian geometric star pattern by evaluating pixel coordinates in polar space and outputting a 12-bit RGB color value alongside a grayscale PGM image (`star12.pgm`)[cite: 1, 7, 8].
 
----
-
 ## Overview
 
 Inspired by traditional Timurid and Persian geometric tilework, this project determines whether a given screen pixel `(pixel_x, pixel_y)` lies inside or outside a 12-pointed star centered at `(center_x, center_y)`[cite: 7, 8].
@@ -24,7 +22,6 @@ The current version (**v2**) uses a **Structural** top-level architecture (`star
 | **Simulation Duration** | `500 us` | Covers the ~`404 us` required to scan all `40,401` pixels[cite: 8] |
 | **Output Colors** | Gold (`0xFA0`) / Navy (`0x113`) | 12-bit RGB (`4-4-4` format)[cite: 7, 8] |
 
----
 
 ## System Architecture
 
@@ -76,11 +73,6 @@ The top-level module `starShape` in `main.vhd` connects two sub-modules using an
 
 * **Rising Clock Edge (`rising_edge(clk)`):** When `enable = '1'` and `inside_star = '1'`, sets `pattern_on <= '1'` and `rgb_out <= "111110100000"` (Golden); otherwise sets `pattern_on <= '0'` and `rgb_out <= "000100010011"` (Dark Navy Background).
 
-
-
-
-
----
 
 ## Repository Structure
 
@@ -142,11 +134,6 @@ Digital-Generator-of-Persian-Geometric-Patterns-main/
 * Locate `star12.pgm` (ASCII `P2` grayscale format, `201 × 201`) in your simulation working directory and open it with any PGM-compatible image viewer (such as GIMP, IrfanView, or ImageMagick).
 
 
-
-
-
----
-
 ## Design Notes & Synthesis Limitations
 
 * **Simulation-Only Model:** `star_geometry` relies on `IEEE.MATH_REAL` (`real`, `sqrt`, `arctan`, `floor`), and `starshape_TB.vhd` uses `STD.TEXTIO` for file I/O. Consequently, this design is intended for behavioral/structural simulation and is **not directly synthesizable** onto an FPGA.
@@ -154,9 +141,6 @@ Digital-Generator-of-Persian-Geometric-Patterns-main/
 
 * **Path to FPGA Hardware Synthesis:** To target an FPGA (using LUTs and Flip-Flops), replace floating-point trigonometric operations with fixed-point arithmetic, a **CORDIC** core for angle computation, or a precomputed **Look-Up Table (LUT)** storing squared boundary radii.
 
-
-
----
 
 ## License
 

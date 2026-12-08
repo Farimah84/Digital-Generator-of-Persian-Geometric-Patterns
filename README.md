@@ -55,10 +55,6 @@ The top-level module `starShape` in `main.vhd` connects two sub-modules using an
 
 4. Linearly interpolates `boundary_radius` between `OUTER_RADIUS` (`100.0` at tips) and `INNER_RADIUS` (`55.0` at valleys), asserting `inside_star <= '1'` when `radius <= boundary_radius`.
 
-
-
-
-
 ### 2. `star_color` (Sequential Logic)
 
 * **Inputs:** `clk`, `reset`, `enable`, `inside_star` (`std_logic`)
@@ -96,8 +92,6 @@ Digital-Generator-of-Persian-Geometric-Patterns-main/
 
 ```
 
----
-
 ## How to Run Simulation (Active-HDL)
 
 1. **Open the Workspace:** Launch **Aldec Active-HDL** and open `twelve_pointed_star.aws`.
@@ -119,16 +113,10 @@ Digital-Generator-of-Persian-Geometric-Patterns-main/
 * Initialize the simulation and add signals (`clk`, `reset`, `enable`, `pixel_x`, `pixel_y`, `center_x`, `center_y`, `inside_star_s`, `pattern_on`, `rgb_out`) to the Waveform viewer.
 
 
-
-
 4. **Run Simulation:**
 * Run the simulation for **`500 us`**.
 
-
 * Once complete, the console will log: `Image generation completed: star12.pgm`.
-
-
-
 
 5. **View Output Image:**
 * Locate `star12.pgm` (ASCII `P2` grayscale format, `201 × 201`) in your simulation working directory and open it with any PGM-compatible image viewer (such as GIMP, IrfanView, or ImageMagick).

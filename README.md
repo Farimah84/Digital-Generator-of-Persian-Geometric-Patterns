@@ -73,7 +73,6 @@ Digital-Generator-of-Persian-Geometric-Patterns-main/
     ├── star12.png
     ├── sample1.jpg
     ├── sample2.png
-    └── sample3.png
 
 ```
 

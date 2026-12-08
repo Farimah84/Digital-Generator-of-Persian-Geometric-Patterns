@@ -248,13 +248,10 @@ constant BACKGROUND_COLOR : std_logic_vector(11 downto 0) := "000100010011";
 
 در شبیه‌سازی `500 us` در Active-HDL:
 - تمام `40,401` پیکسل (`201 × 201`) طی حدود `404 us` پردازش می‌شوند و فایل `star12.pgm` تکمیل می‌شود.
-
-> **[محل قرارگیری عکس چهارم - `Waveform.jpg`]**
-> این تصویر را در اینجا (بخش شبیه‌سازی و بررسی Waveform) قرار دهید. در تصویر، محیط شبیه‌سازی Active-HDL (`starShape12.awc`)، سیگنال‌های `clk`، `reset`، `enable`، `pixel_x`، `pixel_y`، `center_x`، `center_y`، `pattern_on`، `rgb_out` و `CLK_PERIOD = 10 ns` دیده می‌شوند.
+  
+> در تصویر، محیط شبیه‌سازی Active-HDL (`starShape12.awc`)، سیگنال‌های `clk`، `reset`، `enable`، `pixel_x`، `pixel_y`، `center_x`، `center_y`، `pattern_on`، `rgb_out` و `CLK_PERIOD = 10 ns` دیده می‌شوند.
 
 ![شبیه‌سازی و Waveform](images/Waveform.jpg)
-
-![شبیه‌سازی 500 us و Waveform](images/sample3.png)
 
 **نتیجه نهایی:** فایل `star12.pgm` تصویری خاکستری/سیاه‌وسفید است که بر اساس مقدار `pattern_on` (`255` یا `0`) ساخته می‌شود و پس از تبدیل به PNG به‌صورت زیر قابل مشاهده است:
 
@@ -275,22 +272,19 @@ constant BACKGROUND_COLOR : std_logic_vector(11 downto 0) := "000100010011";
 - **`u_color` (`star_color`):** ثبت وضعیت در لبه بالارونده `clk` و تولید `pattern_on` و `rgb_out`.
 - **`starShape`:** اتصال این دو بلوک از طریق سیگنال داخلی `inside_star_s`.
 
-> **[محل قرارگیری عکس اول - `StarShape.jpg`]**
-> این تصویر را در اینجا (نمای کلی معماری ساختاری `starShape.bde`) قرار دهید. تصویر نحوه اتصال بلوک `u_geometry` به `u_color` و پورت‌های ورودی/خروجی `starShape` را نشان می‌دهد.
+> تصویر نحوه اتصال بلوک `u_geometry` به `u_color` و پورت‌های ورودی/خروجی `starShape` را نشان می‌دهد.
 
 ![نمودار بلوکی سطح بالا - starShape](images/StarShape.jpg)
 
 ### 9.2 بلوک هندسه (`star_geometry`)
 
-> **[محل قرارگیری عکس دوم - `StarGeometry.jpg`]**
-> این تصویر را در اینجا (توضیح بلوک `star_geometry.bde`) قرار دهید. تصویر ورودی‌های `pixel_x`، `pixel_y`، `center_x`، `center_y`، خروجی `inside_star` و ثابت‌های `PI`، `TWO_PI`، `SECTOR_ANGLE`، `OUTER_RADIUS` و `INNER_RADIUS` را نمایش می‌دهد.
+> تصویر ورودی‌های `pixel_x`، `pixel_y`، `center_x`، `center_y`، خروجی `inside_star` و ثابت‌های `PI`، `TWO_PI`، `SECTOR_ANGLE`، `OUTER_RADIUS` و `INNER_RADIUS` را نمایش می‌دهد.
 
 ![بلوک هندسه - star_geometry](images/StarGeometry.jpg)
 
 ### 9.3 بلوک رنگ و خروجی (`star_color`)
 
-> **[محل قرارگیری عکس سوم - `StarColor.jpg`]**
-> این تصویر را در اینجا (توضیح بلوک `star_color.bde`) قرار دهید. تصویر ورودی‌های `clk`، `reset`، `enable`، `inside_star`، خروجی‌های `pattern_on` و `rgb_out(11:0)` و ثابت‌های `GOLDEN_COLOR` و `BACKGROUND_COLOR` را نمایش می‌دهد.
+> تصویر ورودی‌های `clk`، `reset`، `enable`، `inside_star`، خروجی‌های `pattern_on` و `rgb_out(11:0)` و ثابت‌های `GOLDEN_COLOR` و `BACKGROUND_COLOR` را نمایش می‌دهد.
 
 ![بلوک رنگ - star_color](images/StarColor.jpg)
 

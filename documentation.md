@@ -98,7 +98,7 @@ $$k = 0, 1, \dots, 11$$
 | فرورفتگی | `0.5` | `55.0` |
 | نیمه راه تا نوک بعدی | `0.25` (پس از قرینه‌سازی) | `77.5` |
 
-[<img src="images/StarAngle.jpeg" alt="star shape 12 angles" width="100">](images/StarAngle.jpeg)
+[<img src="images/StarAngle.jpeg" alt="star shape 12 angles" width="250">](images/StarAngle.jpeg)
 
 ## 5. توضیح بخش‌به‌بخش طراحی (`main.vhd`)
 

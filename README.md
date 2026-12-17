@@ -66,13 +66,14 @@ Digital-Generator-of-Persian-Geometric-Patterns-main/
 ├── README.md                 # Project overview (this file)
 ├── LICENSE                   # Project license
 └── images/                   # Reference patterns, block diagrams, waveforms, and rendered output
+    ├── SeljukTile.jpeg
     ├── StarShape.jpg
     ├── StarGeometry.jpg
     ├── StarColor.jpg
     ├── Waveform.jpg
-    ├── star12.png
     ├── sample1.jpg
     ├── sample2.png
+    ├── star12.png
 
 ```
 
